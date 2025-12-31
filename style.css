@@ -1,0 +1,120 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    background: black;
+    color: white;
+}
+
+/* Animated tricolor background */
+.bg-animation {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        270deg,
+        #ff9933,
+        #ffffff,
+        #138808
+    );
+    background-size: 600% 600%;
+    animation: bgMove 10s ease infinite;
+    z-index: -1;
+}
+
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.container {
+    text-align: center;
+    padding-top: 50px;
+}
+
+h1 {
+    font-size: 3rem;
+    text-shadow: 0 0 15px orange;
+}
+
+h2 {
+    font-size: 5rem;
+    color: gold;
+    animation: zoom 2s infinite;
+}
+
+@keyframes zoom {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+/* Images section */
+.images {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+}
+
+.images img {
+    width: 200px;
+    border-radius: 10px;
+}
+
+/* Army image animation */
+.army {
+    animation: float 3s ease-in-out infinite;
+    box-shadow: 0 0 20px rgba(0,0,0,0.6);
+}
+
+/* Flag wave animation */
+.flag {
+    animation: wave 2s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes wave {
+    0% { transform: rotate(0deg); }
+    50% { transform: rotate(3deg); }
+    100% { transform: rotate(0deg); }
+}
+
+.quote {
+    margin-top: 30px;
+    font-size: 1.4rem;
+    animation: fadeIn 3s forwards;
+    opacity: 0;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .images {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .images img {
+        width: 160px;
+    }
+
+    h2 {
+        font-size: 3.5rem;
+    }
+}
